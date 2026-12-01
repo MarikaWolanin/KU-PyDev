@@ -19,4 +19,34 @@ if "BEZ_TASOWANIA" not in os.environ:
     random.shuffle(cards)
 revealed = [False] * len(cards)
 
-# TODO: Twój kod poniżej
+moves = 0
+
+while not all(revealed):
+    table = []
+    for index in range(len(cards)):
+        if revealed[index]:
+            table.append(cards[index])
+        else:
+            table.append("?")
+    print(" ".join(table))
+
+    line = input()
+    parts = line.split()
+    first = int(parts[0])
+    second = int(parts[1])
+
+    if first == second:
+        print("Podaj dwie różne karty")
+        continue
+
+    moves += 1
+
+    if cards[first] == cards[second]:
+        print("Para!")
+        revealed[first] = True
+        revealed[second] = True
+    else:
+        print("Pudło")
+
+print(f"Koniec gry w {moves} ruchach")
+
