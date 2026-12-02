@@ -14,3 +14,16 @@ ALPHABET = "abcdefghijklmnopqrstuvwxyz"
 SHIFT = 3
 
 # TODO: Twój kod poniżej
+cipher = {ALPHABET[i]: ALPHABET[(i + SHIFT) % 26] for i in range(26)}
+decipher = {v: k for k, v in cipher.items()}
+
+mode = input().strip()
+text = input().strip()
+
+if mode == "s":
+    translated = ''.join(cipher.get(c, c) for c in text.lower())
+elif mode == "d":
+    translated = ''.join(decipher.get(c, c) for c in text.lower())
+
+print(translated)
+
